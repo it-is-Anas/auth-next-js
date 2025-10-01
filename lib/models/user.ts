@@ -1,7 +1,4 @@
-import mongoose from "mongoose";
-
-const { Schema , model } = mongoose;
-
+import mongoose, { Schema, model, models } from "mongoose";
 
 const userSchema = new Schema({
     email: { type: String, required: true },
@@ -9,6 +6,6 @@ const userSchema = new Schema({
     createdAt: { type: Date, default: Date.now },
 });
 
+const User = models.User || model("User", userSchema);
 
-
-export default model('User',userSchema);
+export default User;

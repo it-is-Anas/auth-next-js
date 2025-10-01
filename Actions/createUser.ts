@@ -28,12 +28,28 @@ const createUserAction = async(prevState: any,formData: FormData)=>{
         };
     }
 
+
+    let checkUser;
+    try{
+        checkUser = await User.findOne({where:{email: email}});
+        console.log(checkUser);
+    }catch(err){
+        console.log(err);
+    }
+
+    if(checkUser){
+        return {
+            error :'This email is already exist',
+            email,
+            password,
+        };
+    }
+
     try{
         const newUser = await User.create({
-            email: 'Anas@gmail.com',
-            password: '12345678'
+            email,
+            password
         });
-        console.log(newUser);
     }catch(err){
         console.log(err);
     }
